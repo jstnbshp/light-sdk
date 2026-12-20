@@ -1,10 +1,13 @@
 [tool]
-id = "com.example.mytool"
-label = "Light SDK Tool"
+id = "com.lightradio"
+label = "Radio"
 versionCode = 1
-versionName = "1.0.0"
-permissions = ["android.permission.INTERNET"]
-capabilities = []
-# for the LightOS emulator, use the line below and build with -DlightSdk.allowAltServerPackage=true
-# serverPackage = "com.thelightphone.sdk.emulator"
+versionName = "0.1.0"
+permissions = ["android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE"]
+# detached-audio: keep the station playing after you leave the tool.
+# cleartext-http: many radio stations still stream over plain http://.
+capabilities = ["detached-audio", "cleartext-http"]
+# for the LightOS emulator, use: serverPackage = "com.thelightphone.sdk.emulator"
+# and build with -DlightSdk.allowAltServerPackage=true
 serverPackage = "com.lightos"
+orientation = "portrait"
