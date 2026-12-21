@@ -40,3 +40,7 @@ docker run --rm -m 7g -v "$PWD":/work -v light-radio-gradle:/root/.gradle light-
 For the emulator, set `serverPackage = "com.thelightphone.sdk.emulator"` in
 `tool/lighttool.toml` and add `-DlightSdk.allowAltServerPackage=true`. Setup steps
 are in the Radio tool's `RADIO.md` (github.com/jstnbshp/light-sdk, branch `radio-tool`).
+
+## Screenshots
+
+`screenshots/` has the listing images, taken on the LightOS emulator.

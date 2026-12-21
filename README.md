@@ -1,3 +1,7 @@
+> **This repository holds Trivia**, an offline multiple-choice trivia tool for LightOS, built from the Light SDK.
+> The tool is in [`tool/`](./tool); how it works and where the questions come from is in [TRIVIA.md](./TRIVIA.md).
+> The rest of this page is the Light SDK's own README.
+
 # light-sdk
 or: a tool for building Tools
 
