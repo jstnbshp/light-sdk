@@ -14,7 +14,7 @@ set -euo pipefail
 
 REPO_URL="${1:?usage: $0 <public repo url> [git-ref]}"
 REF="${2:-}"
-WORK="$(mktemp -d -t light-submit-check.XXXXXX)"
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/light-submit-check.XXXXXX")"
 echo ">> working in $WORK"
 
 git clone -q "$REPO_URL" "$WORK/dev"
@@ -40,7 +40,7 @@ echo ">> release build with the server's flags (a few minutes)"
 docker run --rm -m 7g -v "$WORK/ws":/work -v light-radio-gradle:/root/.gradle light-radio-devbox \
   ./gradlew :tool:assembleRelease --no-build-cache --console=plain --no-watch-fs \
   -DlightSdk.unsigned=true -DlightSdk.toolOnly=true -DlightSdk.abiFilters=arm64-v8a \
-  --no-daemon -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
+  --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
   > "$WORK/build.log" 2>&1 || { tail -40 "$WORK/build.log"; echo "!! build failed, log: $WORK/build.log"; exit 1; }
 
 APK="$(find "$WORK/ws/tool/build/outputs" -name '*.apk' | head -1)"
