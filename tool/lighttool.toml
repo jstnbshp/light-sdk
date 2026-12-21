@@ -1,10 +1,12 @@
 [tool]
-id = "com.example.mytool"
-label = "Light SDK Tool"
+id = "com.lighttrivia"
+label = "Trivia"
 versionCode = 1
-versionName = "1.0.0"
-permissions = ["android.permission.INTERNET"]
+versionName = "0.1.0"
+# Everything is on the phone, so no permissions, not even internet.
+permissions = []
 capabilities = []
-# for the LightOS emulator, use the line below and build with -DlightSdk.allowAltServerPackage=true
-# serverPackage = "com.thelightphone.sdk.emulator"
+# for the LightOS emulator, use: serverPackage = "com.thelightphone.sdk.emulator"
+# and build with -DlightSdk.allowAltServerPackage=true
 serverPackage = "com.lightos"
+orientation = "portrait"
