@@ -44,17 +44,18 @@ warnings come from the SDK and are harmless.
 
 ## 4. Screenshots
 
-Light needs at least one image. Take them on the emulator with `adb exec-out screencap -p`,
+Light needs at least one image and takes **at most three** (JPEG, PNG or WebP, 5 MB each). Take them on the emulator with `adb exec-out screencap -p`,
 crop away the grey side bars (`sips --cropToHeightWidth 1240 846`), and keep them in
 `screenshots/`. Clear your test progress afterwards (`adb shell pm clear <id>`).
 
-## 5. Dashboard (the account owner does this)
+## 5. Dashboard (needs the account owner's sign-in)
 
-1. [dashboard.thelightphone.com](https://dashboard.thelightphone.com/): Settings → Account → Developer Account, turn on developer mode.
-2. Manage Custom Tools → Submit New Tool, give the repo URL, add the screenshots.
-3. On the tool's page, **Submit build**: the commit hash of `main`, plus a one-line changelog.
-4. Wait for the build. If it fails, "view details" shows the error. On success it shows "download apk" and a version marked "pending approval".
-5. Light reviews it and replies by email. Questions: tools@thelightphone.com.
+1. [dashboard.thelightphone.com](https://dashboard.thelightphone.com/): Account → Developer Account (developer mode was already on for this account) → manage custom tools.
+2. **Submit new tool**: title, GitHub repo URL, description (Markdown), optional tipping link, a tag (e.g. Games). Light reads the package name from the repo's `main`.
+3. Upload up to three images on the next screen, then save.
+4. On the tool's page, **Submit build**: the full commit SHA of `main`, plus a one-line changelog (Markdown).
+5. Wait for the build. If it fails, "view details" shows the error. On success it shows "download apk" and a version marked "pending approval".
+6. Light reviews it and replies by email. Questions: tools@thelightphone.com.
 
 ## Updates
 
@@ -69,5 +70,6 @@ with the new commit. Only one build can be in progress at a time.
 | Tool id | `com.lighttrivia` |
 | Version | 1.0.0 (versionCode 1), SDK 0.4.7 |
 | Build rehearsal | passed 2026-12-21: 9 files extracted, 11 MB unsigned arm64 APK |
-| Screenshots | `screenshots/1-home.png` … `4-answered.png` |
-| Status | ready for the dashboard steps |
+| Screenshots | uploaded `1-home`, `3-question`, `4-answered` (the limit is three) |
+| Dashboard | tool created 2026-12-21; build of `4f30b4e` submitted (Dec 22, 2:02 AM on the dashboard's clock) |
+| Status | build processing on Light's server, then Light's review |
