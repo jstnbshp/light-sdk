@@ -72,4 +72,4 @@ with the new commit. Only one build can be in progress at a time.
 | Build rehearsal | passed 2026-12-21: 9 files extracted, 11 MB unsigned arm64 APK |
 | Screenshots | uploaded `1-home`, `3-question`, `4-answered` (the limit is three) |
 | Dashboard | tool created 2026-12-21; build of `4f30b4e` submitted (Dec 22, 2:02 AM on the dashboard's clock) |
-| Status | build processing on Light's server, then Light's review |
+| Status | build succeeded; version 1 pending Light's approval (2026-12-21) |
